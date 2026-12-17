@@ -1,1 +1,21 @@
-{"name":"rehab-motion","private":true,"type":"module","scripts":{"assets":"node scripts/assets.mjs","dev":"vite","build":"vite build"},"dependencies":{"lucide-react":"^0.468.0","react":"18.3.1","react-dom":"18.3.1","react-router-dom":"6.28.0"},"devDependencies":{"@tailwindcss/vite":"4.1.11","@vitejs/plugin-react":"4.3.4","tailwindcss":"4.1.11","vite":"6.0.11"}}
+{
+  "name": "rehab-motion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.28.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.11",
+    "@vitejs/plugin-react": "4.3.4",
+    "tailwindcss": "4.1.11",
+    "vite": "6.0.11"
+  }
+}
