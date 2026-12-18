@@ -30,12 +30,12 @@ export default function HowItWorks() {
         <div className="grid gap-6 lg:grid-cols-3">
           <Step n="01" label="Preparation" title="Choose Your Exercise" text="Select a guided rehabilitation exercise from your library and review clear movement instructions before you begin.">
             <div className={`${panel} space-y-2`}>
-              <p className="flex justify-between text-xs font-semibold text-muted">Exercise Library<span className={tag}>6 Body Areas</span></p>
+              <p className="flex justify-between text-xs font-semibold text-muted">Exercise Library<span className={tag}>7 Body Areas</span></p>
               <p className={`${row} font-semibold text-brand`}>Knee Extension<span className="text-xs">Selected</span></p>
               <p className={`${row} text-muted`}>Shoulder Abduction<span className="text-xs">12 Reps</span></p>
             </div>
           </Step>
-          <Step n="02" label="Active session" title="Move With Guidance" text="Position yourself in front of your camera while Rehab Motion tracks your movement, counts repetitions, and shares live feedback.">
+          <Step n="02" label="Active session" title="Move With Guidance" text="Position yourself in front of your camera while Harktak tracks your movement, counts repetitions, and shares live feedback.">
             <img src="/assets/knee.png" alt="Knee mobility exercise" className="mt-auto h-36 w-full rounded-xl border border-line object-cover object-[50%_78%]" />
           </Step>
           <Step n="03" label="Summary" title="Review Your Results" text="Finish your session with a clear summary of your repetitions, session duration, and progress over time.">

@@ -6,3 +6,14 @@
   --shadow-soft: 0 8px 24px #164e631a;
 }
 body { @apply bg-page font-sans antialiased; }
+
+/* Printing a session report: only the report itself goes on paper.
+   The navbar, footer, breadcrumbs, action buttons and the export panel carry .no-print. */
+@media print {
+  @page { margin: 16mm; }
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  main { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  #report { border: 0 !important; box-shadow: none !important; padding: 0 !important; background: #fff !important; }
+  #report a { color: inherit; text-decoration: none; }
+}

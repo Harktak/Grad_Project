@@ -1,17 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { Accessibility, Activity, ArrowRight, Asterisk, Bone, BookOpen, Check, Clock, CreditCard, Footprints, GitFork, Info as InfoIcon, Landmark, Lock, Pencil, Play, ShieldCheck, Smartphone, Star, TrendingUp, User } from "lucide-react";
 import { PLANS, money, priceText } from "./data/plans";
+import { EXERCISES } from "./data/exercises";
+import { useDemo } from "./demo-state";
 
 const card = "rounded-2xl border border-line bg-white p-8 shadow-soft";
 const btn = "inline-block rounded-full bg-navy px-6 py-3 text-center text-sm font-semibold text-white";
 const ghost = "inline-block rounded-full border border-brand px-6 py-3 text-sm font-semibold text-brand";
 const input = "mt-2 w-full rounded-full border border-line bg-[#f3f8fb] px-5 py-3.5 text-sm";
 const Page = ({ children, w = "max-w-[1072px]" }) => <><Navbar authed /><main className={`mx-auto ${w} space-y-12 px-4 py-16`}>{children}</main><Footer cta={false} exercises /></>;
-const plans = Object.fromEntries(Object.entries(PLANS).map(([n, x]) => [n, [money(x.price), x.meta, x.features]]));
-const usePlan = () => { const [q] = useSearchParams(); const n = plans[q.get("plan")] ? q.get("plan") : "Standard"; return [n, plans[n][0]]; };
+const usePlan = () => { const [q] = useSearchParams(); const n = PLANS[q.get("plan")] ? q.get("plan") : "Standard"; return n; };
 
 const Head = ({ step, title, sub }) => (
   <section className="rounded-2xl border border-line bg-gradient-to-r from-white to-tint p-10">
@@ -32,7 +33,7 @@ export const Plans = () => (
       </div>
       <div className="relative">
         <img src="/assets/dash.jpg" alt="Man stretching during a guided home session" className="aspect-[500/340] w-full rounded-2xl object-cover shadow-soft" />
-        <p className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl border border-line bg-white/95 p-3 text-xs text-muted"><span className="grid size-10 place-items-center rounded-full bg-tint text-brand"><Activity size={18} /></span><span className="flex-1"><b className="block text-sm text-brand">Real-Time Movement Guidance</b>6 body areas • Guided rep tracking</span><span className="rounded-full bg-tint px-3 py-1 font-semibold text-brand">7-Day Trial</span></p>
+        <p className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl border border-line bg-white/95 p-3 text-xs text-muted"><span className="grid size-10 place-items-center rounded-full bg-tint text-brand"><Activity size={18} /></span><span className="flex-1"><b className="block text-sm text-brand">Real-Time Movement Guidance</b>{new Set(EXERCISES.map((x) => x.area)).size} body areas • Guided rep tracking</span><span className="rounded-full bg-tint px-3 py-1 font-semibold text-brand">7-Day Trial</span></p>
       </div>
     </section>
     <section>
@@ -60,7 +61,7 @@ const areaIcon = { "Neck & Cervical": User, Shoulder: Accessibility, "Upper Back
 const pick = (on) => `rounded-full border px-4 py-2 text-sm text-brand ${on ? "border-brand bg-tint font-semibold" : "border-line"}`;
 
 export function Info() {
-  const [plan, price] = usePlan();
+  const plan = usePlan();
   const [area, setArea] = useState("Lower Back");
   const [extra, setExtra] = useState([]);
   const [spot, setSpot] = useState("Center");
@@ -88,7 +89,7 @@ export function Info() {
         <input type="range" min="0" max="10" value={pain} onChange={(e) => setPain(+e.target.value)} aria-label="Pain level" className="w-full accent-[#164e63]" />
       </section>
       <section className={card}><h2 className={h2}>Additional Notes (Optional)</h2><textarea rows="4" className="w-full rounded-2xl border border-line bg-[#f3f8fb] p-4 text-sm" placeholder="Tell us anything else about your condition that may be helpful..." /></section>
-      <p className="flex gap-3 rounded-2xl border border-line bg-tint p-4 text-sm text-brand"><InfoIcon size={18} className="mt-0.5 shrink-0" /><span>Your responses help organize your rehabilitation experience. Rehab Motion does not replace professional medical advice, diagnosis, or treatment. Exercise selection should be appropriate for your individual condition and approved by a qualified healthcare professional.</span></p>
+      <p className="flex gap-3 rounded-2xl border border-line bg-tint p-4 text-sm text-brand"><InfoIcon size={18} className="mt-0.5 shrink-0" /><span>Your responses help organize your rehabilitation experience. Harktak does not replace professional medical advice, diagnosis, or treatment. Exercise selection should be appropriate for your individual condition and approved by a qualified healthcare professional.</span></p>
       <div className="flex justify-between"><Link to="/subscription" className={ghost}>← Back</Link><Link to={plan === "Trial" ? `/subscription-success?plan=${plan}` : `/payment?plan=${plan}`} className={btn}>Continue →</Link></div>
     </Page>
   );
@@ -99,13 +100,14 @@ const Field = ({ label, ...p }) => <label className="block text-sm font-semibold
 // TODO(backend): payment must go through the payment provider's hosted page (POST /payments, then redirect). Show success, or failure with a reason and retry.
 // The card fields below are demo-only: never send or store card data in our own backend.
 export function Payment() {
-  const [plan, price] = usePlan();
+  const plan = usePlan();
+  const { subscribe } = useDemo();
   const [method, setMethod] = useState("card");
   const go = useNavigate();
   return (
     <Page w="max-w-[1032px]">
       <Head step={3} title="Complete Your Subscription" sub="You're one step closer to starting your personalized rehabilitation journey." />
-      <form onSubmit={(e) => { e.preventDefault(); go(`/subscription-success?plan=${plan}`); }} className="space-y-6">
+      <form onSubmit={(e) => { e.preventDefault(); subscribe(plan); go(`/subscription-success?plan=${plan}`); }} className="space-y-6">
         <div className="grid items-start gap-8 lg:grid-cols-5">
           <section className={`${card} space-y-5 lg:col-span-3`}><h2 className="text-xl font-bold text-brand">Payment Method</h2>
             <p className="text-xs text-muted">Demo only: no payment is processed. Do not enter real card details.</p>
@@ -119,7 +121,7 @@ export function Payment() {
             <p className="flex items-center gap-3 border-t border-line pt-4 text-xs text-muted"><span className="grid size-8 place-items-center rounded-full bg-tint text-brand"><Lock size={14} /></span>Your payment information is handled securely.</p>
           </section>
           <aside className={`${card} space-y-4 border-2 !border-brand text-brand lg:col-span-2`}><h2 className="text-xl font-bold">Order Summary</h2>
-            {[["Selected Plan", plan], ["Billing Period", "Monthly"], ["Total", price]].map(([k, v]) => <p key={k} className="flex justify-between">{k}<b>{v}</b></p>)}
+            {[["Selected Plan", PLANS[plan].name], ["Billing Period", plan === "Trial" ? "7 days" : "Monthly"], ["Total", priceText(PLANS[plan])]].map(([k, v]) => <p key={k} className="flex justify-between">{k}<b>{v}</b></p>)}
           </aside>
         </div>
         <div className="flex justify-between"><Link to={`/your-information?plan=${plan}`} className={ghost}>← Back</Link><button className={btn}>Confirm & Pay →</button></div>
@@ -131,14 +133,17 @@ export function Payment() {
 const Rows = ({ rows, cols = "sm:grid-cols-3" }) => <dl className={`grid gap-5 ${cols}`}>{rows.map(([k, v]) => <div key={k}><dt className="text-xs text-muted">{k}</dt><dd className="font-bold text-brand">{v}</dd></div>)}</dl>;
 
 export function Success() {
-  const [plan] = usePlan();
+  const plan = usePlan();
+  const { subscription, subscribe } = useDemo();
+  // Opening this page directly still leaves the demo in a subscribed state, exactly as paying would.
+  useEffect(() => { subscribe(plan); }, [plan]);
   const p = PLANS[plan];
   const trial = plan === "Trial";
-  const details = [["Selected Plan", p.name], ["Price", priceText(p)], ["Billing", trial ? "No billing during trial" : "Monthly Subscription"], ["Subscription Status", "Active"], ["Start Date", "Dec 13, 2026"], [trial ? "Trial Ends" : "Next Renewal Date", trial ? "Dec 20, 2026" : "Jan 13, 2027"], ["Payment Status", trial ? "Not required" : "Successful"]];
+  const details = [["Selected Plan", p.name], ["Price", priceText(p)], ["Billing", trial ? "No billing during trial" : "Monthly Subscription"], ["Subscription Status", subscription?.status ?? "Active"], ["Start Date", subscription?.startDate ?? "—"], [trial ? "Trial Ends" : "Next Renewal Date", subscription?.nextDate ?? "—"], ["Payment Status", trial ? "Not required" : "Successful"]];
   return (
     <Page w="max-w-[992px]">
-      <section className={`${card} text-center`}><p className="mx-auto grid size-24 place-items-center rounded-full border-4 border-sky/50 bg-white text-brand"><Check size={40} strokeWidth={3} /></p><h1 className="my-4 text-[44px] font-bold text-brand">{trial ? "Your Free Trial Is Active!" : "Your Subscription Is Active!"}</h1><p className="mx-auto max-w-xl text-lg text-slate-600">Congratulations! Your rehabilitation journey with Rehab Motion is ready to begin.</p></section>
-      <section className={card}><h2 className="mb-4 flex justify-between border-b border-line pb-3 text-xl font-bold text-brand">Subscription Details<span className="rounded-full bg-tint px-3 py-1 text-xs">● Active</span></h2><Rows rows={details} /></section>
+      <section className={`${card} text-center`}><p className="mx-auto grid size-24 place-items-center rounded-full border-4 border-sky/50 bg-white text-brand"><Check size={40} strokeWidth={3} /></p><h1 className="my-4 text-[44px] font-bold text-brand">{trial ? "Your Free Trial Is Active!" : "Your Subscription Is Active!"}</h1><p className="mx-auto max-w-xl text-lg text-slate-600">Congratulations! Your rehabilitation journey with Harktak is ready to begin.</p></section>
+      <section className={card}><h2 className="mb-4 flex items-center justify-between border-b border-line pb-3 text-xl font-bold text-brand">Subscription Details<span className="inline-flex items-center gap-1.5 rounded-full bg-tint px-3 py-1 text-xs font-semibold leading-none"><span className="size-1.5 rounded-full bg-green-600" />{subscription?.status ?? "Active"}</span></h2><Rows rows={details} /></section>
       <h2 className="text-xl font-bold text-brand">What's Next?</h2>
       <div className="grid gap-6 md:grid-cols-3">{[["Explore Exercises", "Browse your rehabilitation exercise library.", BookOpen], ["Start Your Session", "Get ready for guided exercise sessions.", Play], ["Track Your Progress", "Review your session summaries and progress.", TrendingUp]].map(([t, d, Icon], i) => <div key={t} className={card}><p className="flex items-center justify-between text-xs text-muted"><span className="grid size-11 place-items-center rounded-full bg-tint text-brand"><Icon size={18} /></span>Step {i + 1}</p><h3 className="font-bold text-brand">{t}</h3><p className="text-sm text-muted">{d}</p></div>)}</div>
       <div className="flex flex-wrap justify-center gap-4"><Link to="/my-subscription" className={btn}>View My Subscription →</Link><Link to="/dashboard" className={ghost}>Go to Dashboard</Link></div>
@@ -147,20 +152,40 @@ export function Success() {
 }
 
 export function MySubscription() {
-  const [cancelled, setCancelled] = useState(false);
+  const { subscription, cancelSubscription } = useDemo();
   const [confirm, setConfirm] = useState(false);
-  const status = cancelled ? "Cancelled" : "Active";
+  if (!subscription) {
+    return (
+      <Page w="max-w-[1096px]">
+        <div className="flex flex-wrap items-end justify-between gap-4"><div><h1 className="text-4xl font-bold text-brand">My Subscription</h1><p className="text-slate-600">Manage your current plan and review your subscription details.</p></div><Link to="/dashboard" className={btn}>Go to Dashboard →</Link></div>
+        <section className={`${card} text-center`}>
+          <p className="mx-auto grid size-16 place-items-center rounded-full bg-tint text-brand"><CreditCard size={28} /></p>
+          <h2 className="mt-4 text-2xl font-bold text-brand">No active subscription</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">You can browse the exercise library for free. Choose a plan to start guided camera sessions and keep your session reports.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3"><Link to="/subscription" className={btn}>Explore Plans →</Link><Link to="/exercises" className={ghost}>Browse Exercises</Link></div>
+        </section>
+      </Page>
+    );
+  }
+  const plan = PLANS[subscription.plan];
+  const trial = subscription.plan === "Trial";
+  const cancelled = subscription.status === "Cancelled";
   return (
     <Page w="max-w-[1096px]">
       <div className="flex flex-wrap items-end justify-between gap-4"><div><h1 className="text-4xl font-bold text-brand">My Subscription</h1><p className="text-slate-600">Manage your current plan and review your subscription details.</p></div><Link to="/dashboard" className={btn}>Go to Dashboard →</Link></div>
-      <section className={card}><p className="text-xs font-semibold text-muted">CURRENT PLAN</p><p className="mb-4 flex justify-between border-b border-line pb-4 text-3xl font-bold text-brand">Standard <span className="ml-2 rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-800">● {status}</span><span className="ml-auto text-right">199 EGP / month<span className="block text-xs font-normal text-muted">Monthly billing</span></span></p>
-        <div className="grid gap-4 sm:grid-cols-4">{[["Status", status], ["Billing Period", "Monthly billing"], ["Start Date", "Dec 13, 2026"], ["Next Renewal Date", cancelled ? "—" : "Jan 13, 2027"]].map(([k, v]) => <p key={k} className="rounded-2xl border border-line bg-[#f3f8fb] px-5 py-4 text-[10px] font-semibold uppercase tracking-wide text-muted">{k}<b className="mt-1 block text-sm normal-case tracking-normal text-brand">{v}</b></p>)}</div></section>
+      <section className={card}><p className="text-xs font-semibold text-muted">CURRENT PLAN</p>
+        <div className="mb-4 flex flex-wrap items-center gap-3 border-b border-line pb-4 text-brand">
+          <h2 className="text-3xl font-bold">{plan.name}</h2>
+          <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold leading-none ${cancelled ? "bg-[#f3f8fb] text-slate-600" : "bg-green-50 text-green-800"}`}><span className={`size-1.5 rounded-full ${cancelled ? "bg-slate-400" : "bg-green-600"}`} />{subscription.status}</span>
+          <span className="ml-auto text-right text-3xl font-bold">{money(plan.price)} {plan.unit}<span className="block text-xs font-normal text-muted">{trial ? "One-time trial" : "Monthly billing"}</span></span>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-4">{[["Status", subscription.status], ["Billing Period", trial ? "One-time trial" : "Monthly billing"], ["Start Date", subscription.startDate], [trial ? "Trial Ends" : "Next Renewal Date", cancelled || !subscription.nextDate ? "—" : subscription.nextDate]].map(([k, v]) => <p key={k} className="rounded-2xl border border-line bg-[#f3f8fb] px-5 py-4 text-[10px] font-semibold uppercase tracking-wide text-muted">{k}<b className="mt-1 block text-sm normal-case tracking-normal text-brand">{v}</b></p>)}</div></section>
       <div className="grid gap-8 md:grid-cols-2">
-        <section className={card}><div className="mb-4 flex items-start justify-between border-b border-line pb-4"><div><h2 className="text-xl font-bold text-brand">Your Plan Benefits</h2><p className="text-sm text-muted">Features included with your Standard plan.</p></div><span className="grid size-10 place-items-center rounded-full bg-tint text-brand"><ShieldCheck size={18} /></span></div><ul className="space-y-4 text-sm text-brand">{plans.Standard[2].map((x) => <li key={x} className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full border border-line bg-tint"><Check size={12} /></span>{x}</li>)}</ul></section>
+        <section className={card}><div className="mb-4 flex items-start justify-between border-b border-line pb-4"><div><h2 className="text-xl font-bold text-brand">Your Plan Benefits</h2><p className="text-sm text-muted">Features included with your {plan.name} plan.</p></div><span className="grid size-10 place-items-center rounded-full bg-tint text-brand"><ShieldCheck size={18} /></span></div><ul className="space-y-4 text-sm text-brand">{plan.features.map((x) => <li key={x} className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full border border-line bg-tint"><Check size={12} /></span>{x}</li>)}</ul></section>
         <div className="space-y-6">
-          <section className={card}><h2 className="mb-4 flex items-center justify-between border-b border-line pb-4 text-xl font-bold text-brand">Billing Information<span className="grid size-10 place-items-center rounded-full bg-tint"><CreditCard size={18} /></span></h2><Rows cols="grid-cols-2" rows={[["Current Plan Price", "199 EGP / month"], ["Billing Frequency", "Monthly billing"], ["Next Billing Date", cancelled ? "—" : "Jan 13, 2027"], ["Payment Method", <><span className="mr-1 rounded border border-line bg-tint px-1.5 text-[10px] font-bold">VISA</span>•••• 3456</>]]} /></section>
+          <section className={card}><h2 className="mb-4 flex items-center justify-between border-b border-line pb-4 text-xl font-bold text-brand">Billing Information<span className="grid size-10 place-items-center rounded-full bg-tint"><CreditCard size={18} /></span></h2><Rows cols="grid-cols-2" rows={[["Current Plan Price", `${money(plan.price)} ${plan.unit}`], ["Billing Frequency", trial ? "One-time trial" : "Monthly billing"], [trial ? "Trial End Date" : "Next Billing Date", cancelled || !subscription.nextDate ? "—" : subscription.nextDate], ["Payment Method", trial ? "Not required" : <><span className="mr-1 rounded border border-line bg-tint px-1.5 text-[10px] font-bold">VISA</span>•••• 3456</>]]} /></section>
           <section className={card}><h2 className="mb-4 text-xl font-bold text-brand">Manage Your Plan</h2><div className="flex flex-wrap gap-3"><Link to="/subscription" className={ghost}>Change Plan</Link>
-            <button disabled={cancelled} onClick={() => (confirm ? setCancelled(true) : setConfirm(true))} className="rounded-full border border-red-300 px-6 py-3 text-sm font-semibold text-red-700 disabled:opacity-50">{cancelled ? "Cancelled" : confirm ? "Click again to confirm" : "Cancel Subscription"}</button></div></section>
+            <button disabled={cancelled} onClick={() => (confirm ? cancelSubscription() : setConfirm(true))} className="rounded-full border border-red-300 px-6 py-3 text-sm font-semibold text-red-700 disabled:opacity-50">{cancelled ? "Cancelled" : confirm ? "Click again to confirm" : "Cancel Subscription"}</button></div></section>
         </div>
       </div>
       <div className="text-center"><Link to="/dashboard" className={btn}>Go to Dashboard →</Link></div>

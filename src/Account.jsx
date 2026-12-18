@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, Lock, LogOut, Pencil, ArrowRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Page } from "./Pages";
+import { PATIENT } from "./data/patient";
 
 const card = "rounded-2xl border border-line bg-white p-6 shadow-soft";
 const ghost = "inline-flex items-center gap-2 rounded-full border border-brand bg-white px-5 py-2.5 text-sm font-semibold text-brand";
@@ -11,7 +12,7 @@ const btn = "rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white";
 export default function Account() {
   const go = useNavigate();
   const [edit, setEdit] = useState(false);
-  const [p, setP] = useState({ "Full name": "Nadia Mansour", "Email address": "nadiamansour@rehabmotion.care", "Date of birth": "May 14, 1994", Gender: "Female", Country: "Egypt", "Phone number": "+971 50 482 1930" });
+  const [p, setP] = useState({ "Full name": PATIENT.fullName, "Email address": PATIENT.email, "Date of birth": PATIENT.dateOfBirthDisplay, Gender: PATIENT.gender, Country: PATIENT.country, "Phone number": PATIENT.phone });
   const [lang, setLang] = useState("English");
   const [saved, setSaved] = useState(false);
   const [del, setDel] = useState(false);
@@ -20,7 +21,7 @@ export default function Account() {
       <div><p className="mb-4 text-sm text-muted"><Link to="/dashboard">Dashboard</Link> / <b className="text-brand">Account</b></p><h1 className="text-[34px] font-bold text-brand">Account</h1><p className="mt-2 text-slate-600">Manage your personal information and account preferences.</p></div>
       <section className={card}>
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
-          <div className="flex items-center gap-4"><span className="grid size-14 place-items-center rounded-2xl bg-navy font-bold text-white">LH</span><div><h2 className="text-xl font-bold text-brand">Profile Information</h2><p className="text-sm text-muted">Your personal account details used across Rehab Motion.</p></div></div>
+          <div className="flex items-center gap-4"><span className="grid size-14 place-items-center rounded-2xl bg-navy font-bold text-white">{PATIENT.initials}</span><div><h2 className="text-xl font-bold text-brand">Profile Information</h2><p className="text-sm text-muted">Your personal account details used across Harktak.</p></div></div>
           <button onClick={() => setEdit(!edit)} className={ghost}>{edit ? <><Check size={15} />Save Changes</> : <><Pencil size={15} />Edit Profile</>}</button>
         </div>
         <dl className="mt-5 grid gap-4 md:grid-cols-3">{Object.entries(p).map(([k, v]) => (

@@ -10,7 +10,7 @@ export default function Tracking() {
             <p className={`${chip} inline-block font-semibold uppercase tracking-wider text-tint`}>Camera-based tracking</p>
             <h2 className="mt-2 text-[32px] font-bold leading-10">Your Movement.<br />More Clearly Understood.</h2>
           </div>
-          <p className="max-w-md text-sm text-tint/85">Rehab Motion uses camera-based movement tracking to help monitor exercise performance, count repetitions, and provide movement feedback.</p>
+          <p className="max-w-md text-sm text-tint/85">Harktak uses camera-based movement tracking to help monitor exercise performance, count repetitions, and provide movement feedback.</p>
         </div>
         <div className="rounded-2xl border border-white/20">
           <div className="flex flex-wrap justify-between gap-2 border-b border-white/15 px-5 py-3">

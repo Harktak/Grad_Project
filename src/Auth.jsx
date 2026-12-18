@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   User,
 } from "lucide-react";
+import { PATIENT } from "./data/patient";
 
 const input =
   "mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-3 text-sm";
@@ -29,7 +30,7 @@ const logo = (
     className="flex items-center gap-3 rounded-full bg-white px-4 py-2 font-bold text-brand shadow-soft"
   >
     <img src="/assets/logo.svg" alt="" />
-    Rehab Motion
+    Harktak
   </Link>
 );
 const steps = [
@@ -250,7 +251,7 @@ function Layout({
               <img src="/assets/logo.svg" alt="" />
             </span>
             <span>
-              Rehab Motion
+              Harktak
               <span className="block text-xs font-normal text-muted">
                 Simple. Guided. At your pace.
               </span>
@@ -452,7 +453,7 @@ export function Login() {
         <Divider>Or log in with</Divider>
         <Social to="/dashboard" />
         <p className="text-center text-sm text-muted">
-          New to Rehab Motion?{" "}
+          New to Harktak?{" "}
           <Link to="/signup" className="font-semibold text-brand">
             Create an account
           </Link>
@@ -511,7 +512,7 @@ export function Signup() {
       <Divider>Or sign up with</Divider>
       <Social to="/signup/profile" />
       <p className="border-t border-line pt-4 text-center text-sm text-muted">
-        Already using Rehab Motion?{" "}
+        Already using Harktak?{" "}
         <Link to="/login" className="font-semibold text-brand">
           Sign in
         </Link>
@@ -794,18 +795,19 @@ export const Verify = () => (
     sub="We sent a 6-digit verification code to your email address."
     to="/signup/review"
     back={["/signup/security", "← Change email address"]}
-    email="nadia.mansour@email.com"
+    email={PATIENT.email}
     noteTitle="Ready for your first session"
     note="Once verified, you can browse packages and start your guided home exercises right away."
   />
 );
 
+// The same mock patient the rest of the demo shows, so the review screen matches the account page.
 const info = [
-  ["Full name", "Nadia Mansour"],
-  ["Date of birth", "1984-05-14"],
-  ["Gender", "Female"],
-  ["Country", "Egypt"],
-  ["Phone number", "+20 100 123 4567"],
+  ["Full name", PATIENT.fullName],
+  ["Date of birth", PATIENT.dateOfBirth],
+  ["Gender", PATIENT.gender],
+  ["Country", PATIENT.country],
+  ["Phone number", PATIENT.phone],
 ];
 const Block = ({ title, to, rows, Icon }) => (
   <div className={card}>
@@ -839,7 +841,7 @@ export function Review() {
     <Layout
       step={4}
       title="Everything looks good?"
-      sub="Review your information before creating your Rehab Motion account."
+      sub="Review your information before creating your Harktak account."
       to="/signup/ready"
     >
       <p className="rounded-lg bg-green-100 p-3 text-center text-xs font-semibold text-green-700">
@@ -855,7 +857,7 @@ export function Review() {
         Icon={Mail}
         title="Account information"
         to="/signup/security"
-        rows={[["Email address", "nadia.mansour@email.com"]]}
+        rows={[["Email address", PATIENT.email]]}
       />
       <label className="flex gap-2 text-sm text-muted">
         <input
@@ -892,10 +894,10 @@ export const Ready = () => (
         Your account is ready!
       </h1>
       <p className="my-3 text-sm text-muted">
-        Welcome to Rehab Motion, Nadia. Your journey toward better movement
+        Welcome to Harktak, {PATIENT.firstName}. Your journey toward better movement
         starts here.
       </p>
-      <button className={primary}>Continue to Rehab Motion →</button>
+      <button className={primary}>Continue to Harktak →</button>
       <p className="mt-4 text-xs text-muted">
         Your account has been created successfully.
       </p>
@@ -931,7 +933,7 @@ export const Forgot = () => (
       <Field
         label="Email address"
         type="email"
-        placeholder="nadia.mansour@email.com"
+        placeholder={PATIENT.email}
       />
       <button className={`${primary} w-full`}>Send verification code →</button>
       <Link
@@ -952,7 +954,7 @@ export const Inbox = () => (
     sub="We sent a 6-digit verification code to your email address."
     to="/new-password"
     back={["/forgot-password", "← Change email address"]}
-    email="nadia.mansour@email.com"
+    email={PATIENT.email}
   />
 );
 
@@ -973,7 +975,7 @@ export function NewPassword() {
       flow={reset}
       step={3}
       title="Create a new password"
-      sub="Choose a strong password to keep your Rehab Motion account safe."
+      sub="Choose a strong password to keep your Harktak account safe."
       to="/reset-success"
     >
       <p className="rounded-lg bg-green-100 p-3 text-center text-xs font-semibold text-green-700">
@@ -1043,7 +1045,7 @@ export function Follow() {
   return (
     <Layout
       image="lunge"
-      title="Welcome to Rehab Motion"
+      title="Welcome to Harktak"
       sub="How will you follow your exercises?"
       to="/signup"
       noteTitle="Guided home recovery, built around your comfort"

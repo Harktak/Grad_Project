@@ -37,7 +37,7 @@ export default function Help() {
       </section>
       {/* TODO(backend): wire Contact Support to a ticket endpoint or a mailto/support widget. */}
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky/50 bg-tint p-6"><div className="flex items-center gap-4"><span className="grid size-12 place-items-center rounded-xl border border-line bg-white text-brand"><MessageSquare size={20} /></span><div><h2 className="text-xl font-bold text-brand">Still Need Help?</h2><p className="text-sm text-slate-600">If you couldn't find the answer, our support team is here to help.</p></div></div>
-        <a href="mailto:support@rehabmotion.care" className="rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white">Contact Support →</a></section>
+        <a href="mailto:support@harktak.care" className="rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white">Contact Support →</a></section>
     </Page>
   );
 }
