@@ -39,7 +39,7 @@ export default function Reports() {
           <aside className="rounded-2xl border border-line bg-white p-6 text-xs">
             <p className="mb-4 font-semibold text-brand">PDF REPORT</p>
             <dl className={`${box} space-y-2`}>
-              {[["Rehab Motion","Summary Sheet"],["Exercise","Knee Extension"],["Repetitions","12 / 12"],["Score","88 / 100"],["Duration","14m 20s"]].map(([k,v]) => (
+              {[["Harktak","Summary Sheet"],["Exercise","Knee Extension"],["Repetitions","12 / 12"],["Score","88 / 100"],["Duration","14m 20s"]].map(([k,v]) => (
                 <div key={k} className="flex justify-between text-muted"><dt>{k}</dt><dd className="font-semibold text-brand">{v}</dd></div>
               ))}
             </dl>

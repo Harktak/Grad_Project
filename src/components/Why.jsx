@@ -29,10 +29,10 @@ export default function Why() {
         </div>
         <div className="flex flex-col gap-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-brand">Why Rehab Motion</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-brand">Why Harktak</p>
             <h2 className="mt-2 text-[32px] font-bold leading-10 text-brand">Rehabilitation Should<br />Feel More Guided.</h2>
           </div>
-          <p className="text-muted">Following rehabilitation exercises at home can be challenging without clear guidance. Rehab Motion helps users follow their exercises, monitor movement, and review their session results.</p>
+          <p className="text-muted">Following rehabilitation exercises at home can be challenging without clear guidance. Harktak helps users follow their exercises, monitor movement, and review their session results.</p>
           <div className="grid gap-5 border-t border-line pt-4 sm:grid-cols-3">
             {features.map(([title, text]) => (
               <div key={title}>
